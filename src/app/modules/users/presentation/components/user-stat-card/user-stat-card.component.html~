@@ -1,0 +1,23 @@
+<div
+    class="flex items-center justify-between rounded-lg p-5 shadow-sm bg-white border border-gray-200 hover:shadow-md transition-all duration-300"
+>
+
+    <div>
+        <p class="text-sm text-gray-500 font-medium">
+            {{ title() }}
+        </p>
+        <h2 class="text-2xl font-bold text-gray-800 mt-1">
+            {{ total() }}
+        </h2>
+        @if (banned() > 0) {
+            <p class="text-xs text-red-600 mt-1">
+                {{ banned() }} bannis
+            </p>
+        }
+    </div>
+
+
+    <div [ngClass]="colorClass()" class="p-3 rounded-full text-xl">
+        <mat-icon>{{ icon() }}</mat-icon>
+    </div>
+</div>

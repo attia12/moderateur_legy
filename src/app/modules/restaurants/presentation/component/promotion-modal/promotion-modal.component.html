@@ -1,0 +1,189 @@
+<div class="promotion-modal-container">
+    <!-- Header -->
+    <div class="modal-header bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-6 rounded-t-2xl">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                    <mat-icon class="text-2xl">{{ isEditMode() ? 'edit' : 'add_circle' }}</mat-icon>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold">
+                        {{ isEditMode() ? 'Modifier la promotion' : 'Nouvelle promotion' }}
+                    </h2>
+                    <p class="text-indigo-100 text-sm">
+                        {{ isEditMode() ? 'Modifiez les détails de votre promotion' : 'Créez une nouvelle promotion attractive' }}
+                    </p>
+                </div>
+            </div>
+            <button
+                mat-icon-button
+                (click)="closeModal()"
+                class="text-white hover:bg-white/20 rounded-xl transition-all duration-200">
+                <mat-icon>close</mat-icon>
+            </button>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="modal-content p-6 max-h-[70vh] overflow-y-auto">
+        <form [formGroup]="promotionForm" class="space-y-6">
+
+            <!-- Basic Info -->
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 border border-blue-200">
+                <div class="flex items-center gap-2 mb-4">
+                    <mat-icon class="text-blue-600">info</mat-icon>
+                    <h3 class="text-lg font-semibold text-blue-900">Informations générales</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <mat-form-field appearance="outline" class="w-full custom-form-field">
+                        <mat-label>Titre de la promotion</mat-label>
+                        <input matInput formControlName="title" placeholder="Ex: Remise exceptionnelle..." class="rounded-lg">
+                        <mat-icon matSuffix class="text-gray-400">title</mat-icon>
+                        <mat-error *ngIf="promotionForm.get('title')?.hasError('required')">
+                            Le titre est requis
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full custom-form-field">
+                        <mat-label>Type de promotion</mat-label>
+                        <mat-select formControlName="type" class="rounded-lg">
+                            <mat-option *ngFor="let type of promotionTypes; trackBy: trackByType" [value]="type.value">
+                                <div class="flex items-center gap-2">
+                                    <mat-icon [class]="'text-sm ' + type.iconColor">{{ type.icon }}</mat-icon>
+                                    <span>{{ type.label }}</span>
+                                </div>
+                            </mat-option>
+                        </mat-select>
+                        <mat-icon matSuffix class="text-gray-400">category</mat-icon>
+                        <mat-error *ngIf="promotionForm.get('type')?.hasError('required')">
+                            Le type est requis
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <mat-form-field appearance="outline" class="w-full custom-form-field">
+                    <mat-label>Description</mat-label>
+                    <textarea matInput formControlName="description" rows="3" placeholder="Décrivez votre promotion en détail..." class="rounded-lg resize-none"></textarea>
+                    <mat-icon matSuffix class="text-gray-400">description</mat-icon>
+                    <mat-error *ngIf="promotionForm.get('description')?.hasError('required')">
+                        La description est requise
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <!-- Value and Promo Code -->
+            <div class="bg-gradient-to-br from-green-50 to-emerald-100 rounded-2xl p-6 border border-green-200">
+                <div class="flex items-center gap-2 mb-4">
+                    <mat-icon class="text-green-600">payments</mat-icon>
+                    <h3 class="text-lg font-semibold text-green-900">Valeur et code promo</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <mat-form-field appearance="outline" class="w-full custom-form-field">
+                        <mat-label>Valeur de la remise</mat-label>
+                        <input matInput type="number" formControlName="discountValue" placeholder="0" class="rounded-lg">
+                        <span matSuffix class="text-gray-500 ml-2">{{ getDiscountSuffix() }}</span>
+                        <mat-error *ngIf="promotionForm.get('discountValue')?.hasError('required')">
+                            La valeur est requise
+                        </mat-error>
+                        <mat-error *ngIf="promotionForm.get('discountValue')?.hasError('min')">
+                            La valeur doit être positive
+                        </mat-error>
+                    </mat-form-field>
+                   @if(promotionForm.get('type')?.value === 'PROMO_CODE') {
+                       <mat-form-field appearance="outline" class="w-full custom-form-field">
+                           <mat-label>Code promo (optionnel)</mat-label>
+                           <input matInput formControlName="promoCode" placeholder="SAVE20" class="rounded-lg uppercase">
+                           <mat-icon matSuffix class="text-gray-400">confirmation_number</mat-icon>
+                       </mat-form-field>
+                   }
+
+                </div>
+            </div>
+
+            <!-- Dates & Capacity -->
+            <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 border border-purple-200">
+                <div class="flex items-center gap-2 mb-4">
+                    <mat-icon class="text-purple-600">event</mat-icon>
+                    <h3 class="text-lg font-semibold text-purple-900">Période et capacité</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <mat-form-field appearance="outline" class="w-full custom-form-field">
+                        <mat-label>Date de début</mat-label>
+                        <input matInput [matDatepicker]="startPicker" formControlName="startDate" class="rounded-lg">
+                        <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #startPicker></mat-datepicker>
+                        <mat-error *ngIf="promotionForm.get('startDate')?.hasError('required')">
+                            La date de début est requise
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full custom-form-field">
+                        <mat-label>Date de fin</mat-label>
+                        <input matInput [matDatepicker]="endPicker" formControlName="endDate" class="rounded-lg">
+                        <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #endPicker></mat-datepicker>
+                        <mat-error *ngIf="promotionForm.get('endDate')?.hasError('required')">
+                            La date de fin est requise
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full custom-form-field">
+                        <mat-label>Capacité maximale</mat-label>
+                        <input matInput type="number" formControlName="capacity" placeholder="100" class="rounded-lg">
+                        <mat-icon matSuffix class="text-gray-400">people</mat-icon>
+                        <mat-error *ngIf="promotionForm.get('capacity')?.hasError('required')">
+                            La capacité est requise
+                        </mat-error>
+                        <mat-error *ngIf="promotionForm.get('capacity')?.hasError('min')">
+                            La capacité doit être d'au moins 1
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <!-- Active Status -->
+            <div class="bg-gradient-to-br from-amber-50 to-yellow-100 rounded-2xl p-6 border border-amber-200">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <mat-icon class="text-amber-600">toggle_on</mat-icon>
+                        <div>
+                            <h3 class="text-lg font-semibold text-amber-900">Statut de la promotion</h3>
+                            <p class="text-amber-700 text-sm">Activez immédiatement cette promotion</p>
+                        </div>
+                    </div>
+                    <mat-slide-toggle
+                        formControlName="active"
+                        class="promotion-toggle"
+                        [checked]="promotionForm.get('active')?.value">
+                    </mat-slide-toggle>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer flex justify-end gap-3 p-6 bg-gray-50 rounded-b-2xl border-t">
+        <button
+            mat-stroked-button
+            (click)="closeModal()"
+            class="px-6 py-2 rounded-xl border-gray-300 text-gray-700 hover:bg-gray-100 transition-all duration-200">
+            <mat-icon class="mr-2">close</mat-icon>
+            Annuler
+        </button>
+
+        <button
+            mat-raised-button
+            color="primary"
+            (click)="savePromotion()"
+            [disabled]="promotionForm.invalid || isSaving()"
+            class="px-8 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50">
+            <mat-icon class="mr-2">
+                {{ isSaving() ? 'hourglass_empty' : 'save' }}
+            </mat-icon>
+            {{ isSaving() ? 'Enregistrement...' : (isEditMode() ? 'Modifier' : 'Créer') }}
+        </button>
+    </div>
+</div>

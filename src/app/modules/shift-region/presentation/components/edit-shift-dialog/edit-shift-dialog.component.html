@@ -1,0 +1,164 @@
+<div class="modal-overlay">
+    <div class="modal-container">
+        <!-- Header -->
+        <div class="modal-header">
+            <div class="header-content">
+                <div class="icon-wrapper">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="modal-title">Edit Shift Schedule</h2>
+                    <p class="modal-subtitle">Update shift timing and courier capacity</p>
+                </div>
+            </div>
+            <button type="button" class="close-button" (click)="onCancel()">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Form -->
+        <form #form="ngForm" (ngSubmit)="onSubmit()" class="modal-form">
+            <!-- Start Time Field -->
+            <div class="form-group">
+                <label class="form-label" for="startTime">
+                    <svg class="label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M12 6v6l4 2"></path>
+                    </svg>
+                    Start Time
+                </label>
+                <div class="input-wrapper">
+                    <input
+                        id="startTime"
+                        name="startTime"
+                        type="time"
+                        [(ngModel)]="data.startTime"
+                        #startTime="ngModel"
+                        required
+                        class="form-input placeholder-gray-400"
+                        [class.error]="startTime.invalid && startTime.touched"
+                    >
+                    <div class="input-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="error-message" *ngIf="startTime.invalid && startTime.touched">
+                    <svg class="error-icon" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                    </svg>
+                    Start time is required
+                </div>
+            </div>
+
+            <!-- End Time Field -->
+            <div class="form-group">
+                <label class="form-label" for="endTime">
+                    <svg class="label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M12 6v6l4 2"></path>
+                    </svg>
+                    End Time
+                </label>
+                <div class="input-wrapper">
+                    <input
+                        id="endTime"
+                        name="endTime"
+                        type="time"
+                        [(ngModel)]="data.endTime"
+                        #endTime="ngModel"
+                        required
+                        class="form-input placeholder-gray-400"
+                        [class.error]="endTime.invalid && endTime.touched"
+                    >
+                    <div class="input-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="error-message" *ngIf="endTime.invalid && endTime.touched">
+                    <svg class="error-icon" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                    </svg>
+                    End time is required
+                </div>
+            </div>
+
+            <!-- Max Couriers Field -->
+            <div class="form-group">
+                <label class="form-label" for="maxCouriers">
+                    <svg class="label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    Maximum Couriers
+                </label>
+                <div class="input-wrapper">
+                    <input
+                        id="maxCouriers"
+                        name="maxCouriers"
+                        type="number"
+                        [(ngModel)]="data.maxCouriers"
+                        #maxCouriers="ngModel"
+                        required
+                        min="1"
+                        max="100"
+                        class="form-input placeholder-gray-400"
+                        [class.error]="maxCouriers.invalid && maxCouriers.touched"
+                        placeholder="Enter number of couriers"
+                    >
+                    <div class="input-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="error-message" *ngIf="maxCouriers.invalid && maxCouriers.touched">
+                    <svg class="error-icon" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span *ngIf="maxCouriers.errors?.['required']">Number of couriers is required</span>
+                    <span *ngIf="maxCouriers.errors?.['min']">Minimum 1 courier required</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    (click)="onCancel()"
+                >
+                    <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                    Cancel
+                </button>
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    [disabled]="form.invalid"
+                    [class.loading]="isSubmitting"
+                >
+                    <svg *ngIf="!isSubmitting" class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <svg *ngIf="isSubmitting" class="btn-icon spinner" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    {{ isSubmitting ? 'Updating...' : 'Update Shift' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

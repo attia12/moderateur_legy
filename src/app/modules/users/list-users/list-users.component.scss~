@@ -1,0 +1,48 @@
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: #f3f4f6;
+    transition: all 0.2s ease;
+
+
+    .status-dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: #10b981;
+    }
+
+    .status-text {
+        color: #374151;
+    }
+
+    &.status-banned {
+        background: rgba(250, 181, 111, 0.78);
+        color: #D32701;
+
+        .status-dot {
+            background: #D32701;
+        }
+
+        .status-text {
+            color: #991b1b;
+        }
+    }
+
+    &.status-active {
+        background: #ecfdf5;
+
+        .status-dot {
+            background: #cdff8c;
+        }
+
+        .status-text {
+            color: #065f46;
+        }
+    }
+}

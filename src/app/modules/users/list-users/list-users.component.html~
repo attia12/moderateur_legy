@@ -1,0 +1,160 @@
+<div class="w-full h-full flex flex-col px-6 py-4 overflow-hidden">
+
+    <!-- Stats Cards Row -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-6 items-stretch">
+<!--        <app-user-stat-card-->
+<!--            [users]="users()"-->
+<!--            [search]="search()"-->
+<!--            [selectedRole]="selectedRole()"-->
+<!--        />-->
+        @if (selectedRole() === 'CLIENT') {
+            <app-client-stat-card
+
+                [users]="users()"
+                [search]="search()"
+                [selectedRole]="selectedRole()"
+            />
+        }
+
+
+    </div>
+    <div class="flex flex-col sm:flex-row gap-4 items-end w-full mb-6">
+
+        <!-- Search input -->
+        <div class="flex-1">
+            <label class="sr-only">{{ 'search-user' | transloco }}</label>
+            <div class="relative h-[42px]">
+                <!-- Icon on the left -->
+                <mat-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-base">person</mat-icon>
+
+                <!-- Input with padding-left for the icon -->
+                <input
+                    type="text"
+                    class="w-full h-full pl-10 pr-3 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    [value]="search()"
+                    (input)="search.set($any($event.target).value)"
+                    placeholder="{{ 'search-user' | transloco }}"
+                />
+            </div>
+        </div>
+
+        <!-- Role select -->
+        <div class="w-full sm:w-64">
+            <label class="sr-only">{{ 'all-roles' | transloco }}</label>
+            <mat-select
+                [value]="selectedRole()"
+                (valueChange)="selectedRole.set($event)"
+                class="w-full h-[42px] border border-gray-300 rounded-md text-sm"
+            >
+                <mat-option value="">{{ 'all-roles' | transloco }}</mat-option>
+                @for (role of roles(); track $index) {
+                    <mat-option [value]="role">{{ role }}</mat-option>
+                }
+            </mat-select>
+        </div>
+
+        <!-- Button -->
+        <div>
+            <button mat-raised-button color="primary" class="h-[42px] px-4 flex items-center" (click)="openAddUserDialog()">
+                <mat-icon class="mr-2">person_add</mat-icon>
+                {{ 'add-user' | transloco }}
+            </button>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <table mat-table [dataSource]="paginatedUsers()" class="min-w-full bg-white rounded-lg">
+        <!-- Utilisateur -->
+        <ng-container matColumnDef="utilisateur">
+            <th mat-header-cell *matHeaderCellDef>{{ 'user' | transloco }}</th>
+            <td mat-cell *matCellDef="let user">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-[#DFFFB8] text-[#5CAC0E] rounded-full flex items-center justify-center font-bold uppercase">
+                        {{ user.firstname[0] }}
+                    </div>
+                    {{ user.firstname }} {{ user.lastname }}
+                </div>
+            </td>
+        </ng-container>
+
+        <!-- Email -->
+        <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>{{ 'email' | transloco }}</th>
+            <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+        </ng-container>
+
+        <!-- Rôle -->
+        <ng-container matColumnDef="role">
+            <th mat-header-cell *matHeaderCellDef>{{ 'role' | transloco }}</th>
+            <td mat-cell *matCellDef="let user">
+        <span class="text-white px-2 py-1 rounded-full text-sm" [ngClass]="roleClass(user.role)">
+          {{ user.role }}
+        </span>
+            </td>
+        </ng-container>
+
+        <!-- Téléphone -->
+        <ng-container matColumnDef="telephone">
+            <th mat-header-cell *matHeaderCellDef>{{ 'phone' | transloco }}</th>
+            <td mat-cell *matCellDef="let user">{{ user.phoneNumber || '—' }}</td>
+        </ng-container>
+
+        <!-- Statut -->
+        <ng-container matColumnDef="statut">
+            <th mat-header-cell *matHeaderCellDef>{{ 'status' | transloco }}</th>
+            <td mat-cell *matCellDef="let user">
+                <div class="status-indicator" [ngClass]="{'status-banned': user.status === 'BANNED', 'status-active': user.status !== 'BANNED'}">
+                    <div class="status-dot"></div>
+                    {{ user.status === 'BANNED' ? ('banned' | transloco) : ('active' | transloco) }}
+                </div>
+            </td>
+        </ng-container>
+
+        <!-- Actions -->
+        <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let user">
+                <button mat-icon-button [matMenuTriggerFor]="menu">
+                    <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu">
+                    <button mat-menu-item>{{ 'edit' | transloco }}</button>
+                    <button (click)="deleteUser(user.id)" mat-menu-item>{{ 'delete' | transloco }}</button>
+                    <button
+                        *ngIf="user.status !== 'BANNED'"
+                        (click)="banUser(user.id)"
+                        mat-menu-item>
+                        {{ 'ban' | transloco }}
+                    </button>
+                </mat-menu>
+            </td>
+        </ng-container>
+
+        <!-- Header & Row Rendering -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns" class="text-left"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+    @if (filteredUsers().length > 0) {
+    <mat-paginator
+        [length]="filteredUsers().length"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="[5, 10, 20]"
+        (page)="onPageChange($event)">
+    </mat-paginator>
+    }
+
+    <!-- Empty State -->
+    @if (filteredUsers().length === 0) {
+        <div class="text-center text-gray-500 py-8">
+            <ng-lottie
+
+                [options]="lottieOptions"
+                [width]="200"
+                [height]="100">
+            </ng-lottie>
+        </div>
+
+
+
+    }
+</div>

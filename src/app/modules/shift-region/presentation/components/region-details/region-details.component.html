@@ -1,0 +1,131 @@
+<div class="p-6">
+    @if (region(); as r) {
+        <div>
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full" [style.background]="r.color"></div>
+                    <h2 class="text-2xl font-semibold">{{ r.zoneName }}</h2>
+<!--                    <span class="ml-2 px-2 py-0.5 text-sm bg-green-100 text-green-700 rounded-full">Active</span>-->
+                </div>
+                <div class="flex gap-2">
+                    <button mat-stroked-button color="primary" (click)="editRegion(r)">Edit</button>
+                    <button mat-raised-button color="warn" (click)="deleteRegion(r.id)">Delete</button>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex border-b mb-4">
+                <button
+                    class="px-4 py-2"
+                    [ngClass]="{
+    'border-b-2 border-[#D32701] font-medium text-[#D32701]': activeTab() === 'details',
+    'text-gray-500': activeTab() !== 'details'
+}"
+                    (click)="activeTab.set('details')"
+                >
+                    Details
+                </button>
+                <button
+                    class="px-4 py-2"
+                    [ngClass]="{
+    'border-b-2 border-[#D32701] font-medium text-[#D32701]': activeTab() === 'restaurants',
+    'text-gray-500': activeTab() !== 'restaurants'
+}"
+
+                    (click)="activeTab.set('restaurants')"
+                >
+                    Restaurants
+                </button>
+                <button
+                    class="px-4 py-2"
+                    [ngClass]="{
+    'border-b-2 border-[#D32701] font-medium text-[#D32701]': activeTab() === 'delivery',
+    'text-gray-500': activeTab() !== 'delivery'
+}"
+
+                    (click)="activeTab.set('delivery')"
+                >
+                    Delivery Personnel
+                </button>
+            </div>
+
+            <!-- Tab content -->
+            @switch (activeTab()) {
+                @case ('details') {
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="font-semibold text-gray-700">Max Capacity</h3>
+                            <div class="flex items-center gap-2 mt-1 text-gray-800">
+                                <mat-icon class="text-base">groups</mat-icon>
+                                {{ r.maxCapacity || '0' }} delivery persons
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="font-semibold text-gray-700">Color</h3>
+                            <div class="flex items-center gap-2 mt-1">
+                                <div [style.background]="r.color" class="w-6 h-6 rounded-md border"></div>
+                                <span class="text-gray-800">{{ r.color }}</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="font-semibold text-gray-700">Status</h3>
+                            <span class="bg-green-100 text-green-800 px-2 py-0.5 rounded-full text-sm mt-1 inline-block">Active</span>
+                        </div>
+
+                        <div>
+                            <h3 class="font-semibold text-gray-700">Location</h3>
+                            <div class="flex items-center gap-2 mt-1 text-gray-800">
+                                <mat-icon class="text-base">location_on</mat-icon>
+                                Lat: {{ r.path[0]?.lat.toFixed(6) }}, Lng: {{ r.path[0]?.lng.toFixed(6) }}
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="font-semibold text-gray-700">Statistics</h3>
+                            <div class="grid grid-cols-2 gap-4 mt-2">
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="text-sm font-medium text-gray-500">Restaurants</h4>
+                                    <p class="text-xl font-bold text-gray-800">{{ r.nbrRestaurants || 0 }}</p>
+                                    <span class="text-sm text-gray-500">assigned</span>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="text-sm font-medium text-gray-500">Delivery Personnel</h4>
+                                    <p class="text-xl font-bold text-gray-800">
+                                        {{ r.nbrAssignedDrivers || 0 }}
+                                        <span class="text-sm text-gray-500">/ {{ r.maxCapacity || '0' }}</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                @case ('restaurants') {
+                    <app-restaurant
+                        [zoneId]="region().id"
+                        [assignedRestaurants]="assignedRestaurants()"
+                        [availableRestaurants]="availableRestaurants()"
+                        (assign)="onAssignRestaurant($event)"
+                        (unassign)="onUnassignRestaurant($event)"
+
+                    />
+                }
+                @case ('delivery') {
+                   <app-delivery-personne
+                       [maxCapacity]="maxCapacity"
+                       [assignedDelivery]="assignedDelivery()"
+                       [availableDelivery]="availableDelivery()"
+                       (assign)="onAssign($event)"
+                       (unassign)="onUnAssign($event)"
+                   />
+                }
+            }
+        </div>
+    } @else {
+        <div class="text-center text-gray-500 mt-20">
+            <p class="text-lg">Select a region on the map to view details</p>
+        </div>
+    }
+</div>

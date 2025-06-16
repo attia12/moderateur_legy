@@ -1,0 +1,31 @@
+.promotion-modal-container {
+    @apply bg-white rounded-2xl shadow-2xl max-w-4xl w-full mx-auto overflow-hidden;
+}
+
+.custom-form-field {
+    @apply bg-white/70 rounded-xl;
+}
+
+.custom-form-field ::ng-deep .mat-mdc-form-field-outline {
+    @apply rounded-xl border-2;
+}
+
+.custom-form-field ::ng-deep .mat-mdc-form-field-outline-thick {
+    @apply border-indigo-500;
+}
+
+.promotion-toggle ::ng-deep .mat-mdc-slide-toggle-bar {
+    @apply bg-gradient-to-r from-indigo-400 to-purple-400;
+}
+
+.modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-indigo-400 to-purple-400 rounded-full;
+}

@@ -1,0 +1,86 @@
+<!--&lt;!&ndash; Button &ndash;&gt;-->
+<!--<button mat-icon-button [matMenuTriggerFor]="userActions">-->
+<!--    <mat-icon svgIcon="heroicons_outline:user-circle"></mat-icon>-->
+<!--</button>-->
+
+<!--<mat-menu [xPosition]="'before'" #userActions="matMenu" panelClass="wider-user-menu">-->
+<!--    <button mat-menu-item disabled>-->
+<!--        <span class="flex flex-col leading-none">-->
+<!--            <span>Signed in as</span>-->
+<!--            <span class="mt-1.5 text-md font-medium">{{user.username}}</span>-->
+<!--        </span>-->
+<!--    </button>-->
+
+<!--    <mat-divider class="my-2"></mat-divider>-->
+
+<!--    <button mat-menu-item (click)="goToUserProfile()">-->
+<!--        <mat-icon svgIcon="heroicons_outline:user-circle"></mat-icon>-->
+<!--        <span>Profile</span>-->
+<!--    </button>-->
+
+<!--    <button mat-menu-item>-->
+<!--        <mat-icon svgIcon="heroicons_outline:cog-8-tooth"></mat-icon>-->
+<!--        <span>Settings</span>-->
+<!--    </button>-->
+
+<!--    <mat-divider class="my-2"></mat-divider>-->
+
+<!--    <button mat-menu-item (click)="signOut()">-->
+<!--        <mat-icon svgIcon="heroicons_outline:arrow-right-on-rectangle"></mat-icon>-->
+<!--        <span>Sign out</span>-->
+<!--    </button>-->
+<!--</mat-menu>-->
+<button mat-icon-button [matMenuTriggerFor]="userActions" class="relative">
+    <mat-icon svgIcon="heroicons_outline:user-circle"></mat-icon>
+    <!-- Online status indicator -->
+    <div class="absolute -top-1 -right-1 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+</button>
+
+<mat-menu [xPosition]="'before'" #userActions="matMenu" class="user-menu-panel">
+    <!-- User Info Section -->
+    <div class="user-info-item" mat-menu-item disabled>
+        <div class="user-info-content">
+            <!-- User Avatar -->
+            <div class="user-avatar">
+                {{getUserInitials(user.username)}}
+            </div>
+            <!-- User Details -->
+            <div class="user-details">
+                <div class="flex flex-col leading-none">
+                    <span class="text-xs text-gray-500 mb-1">Signed in as</span>
+                    <span class="text-sm font-semibold text-gray-800">{{user.username}}</span>
+                    <div class="user-status">
+                        <div class="tatus-dot-profile"></div>
+                        <span>Online</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <mat-divider class="my-2"></mat-divider>
+
+    <!-- Account Section -->
+    <div class="menu-section-title">Account</div>
+
+    <button mat-menu-item class="user-menu-item" (click)="goToUserProfile()">
+        <mat-icon svgIcon="heroicons_outline:user-circle"></mat-icon>
+        <span>Profile</span>
+    </button>
+
+    <button mat-menu-item class="user-menu-item">
+        <mat-icon svgIcon="heroicons_outline:cog-8-tooth"></mat-icon>
+        <span>Settings</span>
+    </button>
+
+    <button mat-menu-item class="user-menu-item">
+        <mat-icon svgIcon="heroicons_outline:bell"></mat-icon>
+        <span>Notifications</span>
+    </button>
+
+    <!-- Sign Out Section -->
+    <button mat-menu-item class="user-menu-item sign-out-item" (click)="signOut()">
+        <mat-icon svgIcon="heroicons_outline:arrow-right-on-rectangle"></mat-icon>
+        <span>Sign out</span>
+    </button>
+</mat-menu>

@@ -1,0 +1,197 @@
+@if (showConfigModal(); as show) {
+    <div class="modal-overlay" (click)="closeConfigModal()">
+        <div class="modal-container" (click)="$event.stopPropagation()">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <div class="modal-header-content">
+                    <div class="modal-icon-wrapper">
+                        <svg class="modal-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-.42-.26l-.114-.071a6 6 0 01-.415-1.479A6.002 6.002 0 0015 12a6 6 0 00-6-6c-3.314 0-6 2.686-6 6 0 1.084.287 2.097.787 2.977a6.018 6.018 0 01-.415 1.479l-.114.071c-.154.095-.285.17-.42.26l-2.387.477a2 2 0 00-1.022.547A1.934 1.934 0 000 16.993V18a2 2 0 002 2h20a2 2 0 002-2v-1.007c0-.563-.232-1.101-.572-1.479z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="modal-title">Shift Templates Configuration</h2>
+                        <p class="modal-subtitle">Manage default shift types, timings, and capacity settings</p>
+                    </div>
+                </div>
+                <button class="close-button" (click)="closeConfigModal()">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="modal-content">
+                <div class="add-template-section">
+                    <button class="add-template-btn" (click)="addNewTemplate()">
+                        <svg class="add-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                        Add New Template
+                    </button>
+                </div>
+
+                <div class="templates-list">
+                    <div class="templates-header">
+                        <h3 class="templates-title">
+                            <svg class="templates-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+                                </path>
+                            </svg>
+                            Shift Templates ({{ shiftTemplates().length }})
+                        </h3>
+                    </div>
+
+                    <div class="templates-grid">
+                        @for (template of shiftTemplates(); track template.id; let i = $index) {
+                            <div class="template-card" [class.editing]="editingIndex() === i">
+                                <div class="template-header">
+                                    <div class="template-type" [class]="'type-' + template.shiftType.toLowerCase()">
+                                        <span class="type-icon">{{ getShiftTypeIcon(template.shiftType) }}</span>
+                                        <span class="type-name">{{ formatShiftTypeName(template.shiftType) }}</span>
+                                    </div>
+                                    <div class="template-actions">
+                                        @if (editingIndex() !== i) {
+                                            <button class="action-btn edit-btn" (click)="editTemplate(i)" title="Edit Template">
+                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z">
+                                                    </path>
+                                                </svg>
+                                            </button>
+                                        }
+                                        <button class="action-btn delete-btn" (click)="deleteTemplate(i)" title="Delete Template">
+                                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5-4h4m-4 0a1 1 0 00-1 1v1h6V4a1 1 0 00-1-1m-4 0h4">
+                                                </path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                @if (editingIndex() !== i) {
+                                    <div class="template-content">
+                                        <div class="template-info">
+                                            <div class="info-item">
+                                                <svg class="info-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                    </path>
+                                                </svg>
+                                                <span class="info-label">Time:</span>
+                                                <span class="info-value">{{ formatTime(template.startTime) }} - {{ formatTime(template.endTime) }}</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <svg class="info-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                          d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                                                    </path>
+                                                </svg>
+                                                <span class="info-label">Max Couriers:</span>
+                                                <span class="info-value">{{ template.maxCouriers }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="template-status">
+                <span class="status-indicator" [class.active]="template.isActive" [class.inactive]="!template.isActive">
+                  {{ template.isActive ? 'Active' : 'Inactive' }}
+                </span>
+                                        </div>
+                                    </div>
+                                }
+
+                                @if (editingIndex() === i) {
+                                    <form class="edit-form" (ngSubmit)="saveTemplate(i)">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">Shift Type</label>
+                                                <select [(ngModel)]="template.shiftType" name="shiftType" class="form-select">
+                                                    <option value="MORNING">Morning</option>
+                                                    <option value="PEAK_LUNCH">Peak Lunch</option>
+                                                    <option value="AFTERNOON">Afternoon</option>
+                                                    <option value="EVENING">Evening</option>
+                                                    <option value="NIGHT">Night</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">Start Time</label>
+                                                <input type="time" [(ngModel)]="template.startTime" name="startTime" class="form-input" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">End Time</label>
+                                                <input type="time" [(ngModel)]="template.endTime" name="endTime" class="form-input" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">Max Couriers</label>
+                                                <input type="number" [(ngModel)]="template.maxCouriers" name="maxCouriers"
+                                                       class="form-input" min="1" max="100" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">Status</label>
+                                                <div class="toggle-wrapper">
+                                                    <input type="checkbox" [(ngModel)]="template.isActive" name="isActive"
+                                                           class="toggle-input" id="active-{{i}}">
+                                                    <label for="active-{{i}}" class="toggle-label">
+                                                        <span class="toggle-slider"></span>
+                                                        <span class="toggle-text">{{ template.isActive ? 'Active' : 'Inactive' }}</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-actions">
+                                            <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Cancel</button>
+                                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                                        </div>
+                                    </form>
+                                }
+
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <div class="footer-stats">
+        <span class="stats-text">
+          {{ getActiveTemplatesCount() }} of {{ shiftTemplates().length }} templates active
+        </span>
+                </div>
+                <div class="footer-actions">
+                    <button class="btn btn-secondary" (click)="closeConfigModal()">Close</button>
+                    <button class="btn btn-primary" (click)="saveAllTemplates()" [disabled]="isSaving()">
+                        @if (!isSaving()) {
+                            <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        }
+                        @if (isSaving()) {
+                            <svg class="btn-icon spinner" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                                </path>
+                            </svg>
+                        }
+                        {{ isSaving() ? 'Saving...' : 'Save All Changes' }}
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+}

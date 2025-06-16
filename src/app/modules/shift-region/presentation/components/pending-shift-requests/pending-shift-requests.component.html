@@ -1,0 +1,35 @@
+<h2 class="text-lg font-semibold mb-4">🕑 Pending Shift Requests</h2>
+
+<div class="max-h-[500px] overflow-y-auto pr-2">
+    @if (filteredShifts().length > 0) {
+        @for (shift of filteredShifts(); track shift.person) {
+            <div class="border-l-4 p-4 mb-4 rounded shadow" [ngStyle]="{ 'border-color': shift.color }">
+                <div class="flex justify-between items-center mb-2">
+                    <div>
+                        <div class="font-semibold text-md">{{ shift.person }}</div>
+                        <div class="text-sm text-gray-500">
+                            {{ shift.date | date: 'fullDate' }}
+                        </div>
+                    </div>
+                    <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">Pending</span>
+                </div>
+
+                <div class="text-sm mb-2">
+                    <strong>Time:</strong> {{ shift.start }} - {{ shift.end }}<br>
+                    <strong>Region:</strong> {{ shift.region }}
+                </div>
+
+                <div class="flex gap-2">
+                    <button class="bg-green-100 text-green-800 text-sm px-3 py-1 rounded hover:bg-green-200">
+                        ✔ Approve
+                    </button>
+                    <button class="bg-red-100 text-red-800 text-sm px-3 py-1 rounded hover:bg-red-200">
+                        ✖ Reject
+                    </button>
+                </div>
+            </div>
+        }
+    } @else {
+        <p class="text-gray-500">No shifts for the selected date.</p>
+    }
+</div>

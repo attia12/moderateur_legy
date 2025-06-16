@@ -1,0 +1,24 @@
+<!--<div class="flex flex-col md:flex-row gap-6 px-6 py-6 w-full h-full">-->
+<!--    &lt;!&ndash; Left: Calendar &ndash;&gt;-->
+<!--    <div class="flex-1 bg-white rounded-lg shadow p-6">-->
+<!--        <app-shift-calendar  />-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Right: Pending Requests &ndash;&gt;-->
+<!--    <div class="w-full md:w-[400px] bg-white rounded-lg shadow p-6">-->
+<!--        <app-pending-shift-requests />-->
+<!--    </div>-->
+<!--</div>-->
+<div class="flex flex-col md:flex-row gap-6 px-6 py-6 w-full"
+     style="height: calc(100vh - 80px); overflow: hidden;">
+
+    <!-- Left: Calendar -->
+    <div class="flex-1 bg-white rounded-lg shadow p-6 overflow-hidden">
+        <app-shift-calendar />
+    </div>
+
+    <!-- Right: Pending Requests -->
+    <div class="w-full md:w-[400px] bg-white rounded-lg shadow p-6 overflow-y-auto">
+        <app-pending-shift-requests />
+    </div>
+</div>

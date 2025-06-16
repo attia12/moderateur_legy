@@ -1,0 +1,107 @@
+.code-input-wrapper {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.code-digit {
+    width: 48px;
+    height: 56px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1e293b;
+    background: white;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    caret-color: #FF680D;
+}
+
+.code-digit:focus {
+    border-color: #FF680D;
+    box-shadow: 0 0 0 3px rgba(255, 104, 13, 0.1);
+    transform: translateY(-1px);
+}
+
+.code-digit:hover {
+    border-color: #cbd5e1;
+}
+
+.code-digit.filled {
+    border-color: #22c55e;
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.code-digit.error {
+    border-color: #ef4444;
+    background: #fef2f2;
+    color: #dc2626;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+
+.status-message {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 16px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.status-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.status-message.success {
+    color: #22c55e;
+}
+
+.status-message.error {
+    color: #ef4444;
+}
+
+.loading-dots {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.loading-dots span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #FF680D;
+    animation: loading 1.4s infinite ease-in-out;
+}
+
+.loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes loading {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .code-input-wrapper {
+        gap: 8px;
+    }
+
+    .code-digit {
+        width: 40px;
+        height: 48px;
+        font-size: 18px;
+    }
+}

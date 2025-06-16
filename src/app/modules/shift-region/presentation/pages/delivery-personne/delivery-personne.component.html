@@ -1,0 +1,76 @@
+<div class="px-4 py-6 space-y-6">
+    <div class="flex justify-between items-center">
+        <h3 class="font-semibold text-gray-700">Assigned Delivery Personnel</h3>
+        <span class="text-sm border border-gray-300 rounded-full px-3 py-0.5">
+          {{ maxCapacity ? assignedDelivery.length : 0 }} / {{ maxCapacity ?? '?' }}
+        </span>
+    </div>
+
+    @if (assignedDelivery.length === 0) {
+        <div class="text-gray-400 italic text-sm">
+            No delivery personnel assigned to this region
+        </div>
+    }
+
+    <ul class="space-y-3"
+        cdkDropList
+        id="assignedList"
+        [cdkDropListData]="assignedDelivery"
+        [cdkDropListConnectedTo]="['availableList']"
+        (cdkDropListDropped)="drop($event)"
+    >
+
+        @for (person of assignedDelivery; track person.id) {
+            <li cdkDrag
+                class="p-3 bg-gray-50 rounded-lg shadow-sm flex justify-between items-center">
+                <div>
+                    <div class="font-semibold text-gray-900">{{ person.fullName }}</div>
+                    <div class="text-gray-500 text-sm">{{ person.email }}</div>
+                </div>
+                <button
+                    (click)="unassign.emit(person)"
+                    class="px-4 py-1 border border-red-500 text-red-500 rounded-md text-sm hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500"
+                >
+                    Unassign
+                </button>
+            </li>
+        }
+    </ul>
+
+    <div class="pt-6 border-t border-gray-200 space-y-4">
+        <h3 class="font-semibold text-gray-700">Available Delivery Personnel</h3>
+        @if (availableDelivery.length === 0) {
+            <div class="text-gray-400 italic text-sm">
+                Drop delivery personnel here
+            </div>
+        }
+
+        <ul class="space-y-3 max-h-72 overflow-auto"
+            cdkDropList
+            id="availableList"
+            [cdkDropListData]="availableDelivery"
+            [cdkDropListConnectedTo]="['assignedList']"
+            (cdkDropListDropped)="drop($event)"
+
+
+        >
+            @for ( person of availableDelivery; track person.id) {
+                <li
+                    cdkDrag
+                    class="p-3 bg-white rounded-lg shadow-sm flex justify-between items-center"
+                >
+                    <div>
+                        <div class="font-semibold text-gray-900">{{ person.fullName }}</div>
+                        <div class="text-gray-500 text-sm">{{ person.email }}</div>
+                    </div>
+                    <button
+                        (click)="assign.emit(person)"
+                        class="px-4 py-1 border border-gray-300 rounded-md text-sm hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                        Assign
+                    </button>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

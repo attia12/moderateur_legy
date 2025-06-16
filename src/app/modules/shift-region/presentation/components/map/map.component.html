@@ -1,0 +1,39 @@
+
+<div style="padding: 1rem; ">
+    <button mat-raised-button color="primary" (click)="onAddShift()">
+        Ajouter Zone
+    </button>
+    <button
+        mat-raised-button
+        color="accent"
+        (click)="onAddShiftForZone()"
+        [disabled]="!selectedRegion()">
+        Ajouter Shift
+    </button>
+    <button
+        mat-raised-button
+        color="accent"
+        (click)="seeShiftForZone()"
+        [disabled]="!selectedRegion()">
+       see Shift
+    </button>
+
+</div>
+<div class="map-container" style="position: relative; width: 100%; height: 90vh;">
+
+    <!-- Top Toolbar -->
+
+
+    <!-- Google Map -->
+    <div #mapRef style="height: 100%; width: 100%;"></div>
+
+    <!-- Floating Action Button for "Finish Editing" -->
+    <button
+        mat-fab
+        color="primary"
+        class="finish-edit-btn"
+        *ngIf="isEditing"
+        (click)="finishPolygonEdit()">
+        ✔
+    </button>
+</div>

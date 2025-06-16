@@ -1,0 +1,232 @@
+<div class="w-full shift-filter-container">
+    <!-- Header -->
+    <div class="header">
+        <h1 class="header-title">
+            <span class="icon">📅</span>
+            Shift Management
+        </h1>
+        <p class="header-subtitle">Filter and manage courier shifts efficiently</p>
+        <button
+            class="config-button"
+            (click)="openConfigModal()"
+            title="Configure Shift Templates"
+        >
+            <svg class="config-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <span class="config-text">Configure Templates</span>
+        </button>
+    </div>
+
+    <!-- Date Filter Section -->
+    <div class="filter-section">
+        <div class="filter-card">
+            <h2 class="filter-title">
+                <span class="filter-icon">🔍</span>
+                Date Range Filter
+            </h2>
+
+            <div class="date-inputs">
+                <div class="input-group">
+                    <label for="startDate" class="input-label">Start Date</label>
+                    <input
+                        id="startDate"
+                        type="date"
+                        [(ngModel)]="startDate"
+                        (change)="onDateChange()"
+                        class="date-input"
+                        [max]="maxEndDate()"
+                    />
+                </div>
+
+                <div class="date-separator">
+                    <span class="separator-line"></span>
+                    <span class="separator-text">to</span>
+                    <span class="separator-line"></span>
+                </div>
+
+                <div class="input-group">
+                    <label for="endDate" class="input-label">End Date</label>
+                    <input
+                        id="endDate"
+                        type="date"
+                        [(ngModel)]="endDate"
+                        (change)="onDateChange()"
+                        class="date-input"
+                        [min]="startDate()"
+                        [max]="maxEndDate()"
+                    />
+                </div>
+            </div>
+
+            @if (dateRangeError()) {
+                <div class="filter-info">
+                    <span class="error-icon">⚠️</span>
+                    <span class="error-text">Date range cannot exceed 7 days</span>
+                </div>
+            }
+
+            @if (!dateRangeError() && filteredShifts().length > 0) {
+                <div class="filter-stats">
+                    <span class="stats-icon">📊</span>
+                    <span class="stats-text">
+                        Showing {{ filteredShifts().length }} shifts
+                        ({{ totalAvailableSlots() }} available slots)
+                    </span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Legend -->
+    @if (!dateRangeError() && filteredShifts().length > 0) {
+        <div class="legend-section flex items-center justify-between mt-4 px-4">
+            <!-- Legend -->
+            <div class="legend flex gap-6">
+                <div class="legend-item flex items-center gap-2">
+                    <span class="legend-dot available w-3 h-3 rounded-full bg-green-500"></span>
+                    <span class="legend-text text-sm font-medium text-gray-700">Available</span>
+                </div>
+                <div class="legend-item flex items-center gap-2">
+                    <span class="legend-dot occupied w-3 h-3 rounded-full bg-yellow-400"></span>
+                    <span class="legend-text text-sm font-medium text-gray-700">Partially Filled</span>
+                </div>
+                <div class="legend-item flex items-center gap-2">
+                    <span class="legend-dot full w-3 h-3 rounded-full bg-red-500"></span>
+                    <span class="legend-text text-sm font-medium text-gray-700">Full</span>
+                </div>
+            </div>
+
+            <!-- Delete Button -->
+            <button
+                class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg shadow transition flex items-center gap-2"
+                (click)="deleteSelectedShifts()"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5-4h4m-4 0a1 1 0 00-1 1v1h6V4a1 1 0 00-1-1m-4 0h4" />
+                </svg>
+                Delete
+            </button>
+        </div>
+
+    }
+
+    <!-- Shifts Display Section - Organized by Day -->
+    @if (!dateRangeError()) {
+        <div class="shifts-by-day-section">
+            @if (shiftsByDay().length > 0) {
+                @for (dayGroup of shiftsByDay(); track trackByDate($index, dayGroup)) {
+                    <div class="day-container">
+                        <!-- Day Header -->
+                        <div class="day-header">
+                            <div class="day-title">
+                                <div class="day-name">{{ dayGroup.dayName }}</div>
+                                <div class="day-date">{{ formatFullDate(dayGroup.date) }}</div>
+                            </div>
+                            <div class="day-stats">
+                                <div class="stat-item">
+                                    <span class="stat-icon">📊</span>
+                                    <span class="stat-number">{{ dayGroup.totalShifts }}</span>
+                                    <span class="stat-label">shifts</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-icon">🎯</span>
+                                    <span class="stat-number">{{ dayGroup.availableSlots }}</span>
+                                    <span class="stat-label">available</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-icon">✅</span>
+                                    <span class="stat-number">{{ dayGroup.fullyBooked }}</span>
+                                    <span class="stat-label">full</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shifts Grid for this Day -->
+                        <div class="day-shifts-grid">
+                            @for (shift of dayGroup.shifts; track trackByShiftId($index, shift)) {
+                                <div
+                                    class="shift-card relative"
+                                    [class.available]="shift.assignedCount === 0"
+                                    [class.occupied]="shift.assignedCount > 0 && shift.assignedCount < shift.maxCouriers"
+                                    [class.full]="shift.assignedCount >= shift.maxCouriers"
+                                >
+                                    <div class="shift-card-header">
+                                        <div class="shift-type">
+                                            <span class="shift-type-icon">{{ getShiftIcon(shift.shiftType) }}</span>
+                                            <span class="shift-type-text">{{ formatShiftType(shift.shiftType) }}</span>
+                                        </div>
+                                    </div>
+                                    <button
+                                        class="absolute top-2 right-2 text-gray-500 hover:text-blue-600 transition"
+                                        (click)="editShift(shift)"
+                                        title="Edit Shift"
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                            <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z"/>
+                                            <path fill-rule="evenodd" d="M2 15.5A1.5 1.5 0 003.5 17H17a1 1 0 100-2H3.5a1.5 1.5 0 00-1.5 1.5z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </button>
+
+                                    <div class="shift-card-body">
+                                        @if (shift.startTime && shift.endTime) {
+                                            <div class="shift-time">
+                                                <span class="time-icon">🕐</span>
+                                                <span>{{ shift.startTime }} - {{ shift.endTime }}</span>
+                                            </div>
+                                        }
+
+                                        <div class="shift-capacity">
+                                            <div class="capacity-header">
+                                                <span class="capacity-icon">👥</span>
+                                                <span>Capacity</span>
+                                            </div>
+                                            <div class="capacity-bar">
+                                                <div class="capacity-fill"
+                                                     [style.width.%]="(shift.assignedCount / shift.maxCouriers) * 100">
+                                                </div>
+                                            </div>
+                                            <div class="capacity-text">
+                                                {{ shift.assignedCount }} / {{ shift.maxCouriers }} couriers
+                                            </div>
+                                        </div>
+
+                                        @if (shift.duration) {
+                                            <div class="shift-duration">
+                                                <span class="duration-icon">⏱️</span>
+                                                <span>{{ formatDuration(shift.duration) }}</span>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <div class="shift-card-footer">
+                                        <div class="shift-status"
+                                             [class.status-available]="shift.assignedCount === 0"
+                                             [class.status-occupied]="shift.assignedCount > 0 && shift.assignedCount < shift.maxCouriers"
+                                             [class.status-full]="shift.assignedCount >= shift.maxCouriers">
+                                            {{ getShiftStatus(shift) }}
+                                        </div>
+                                        <button class="assign-btn"
+                                                [disabled]="shift.assignedCount >= shift.maxCouriers"
+                                                (click)="assignCourier(shift)">
+                                            {{ shift.assignedCount >= shift.maxCouriers ? 'Full' : 'Assign' }}
+                                        </button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            } @else {
+                <div class="no-shifts">
+                    <span class="no-shifts-icon">📭</span>
+                    <h3 class="no-shifts-title">No shifts found</h3>
+                    <p class="no-shifts-text">Try adjusting your date range to see available shifts.</p>
+                </div>
+            }
+        </div>
+    }
+</div>

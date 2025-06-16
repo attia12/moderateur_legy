@@ -1,0 +1,419 @@
+/* add-shift-dialog.component.scss */
+
+.dialog-container {
+
+    min-width: 480px;
+    max-width: 520px;
+    border-radius: 16px;
+    overflow: hidden;
+
+
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+    &.success-state {
+        background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+
+        .dialog-header {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+
+
+            .title-text {
+                color: white;
+            }
+
+            .success-icon {
+                animation: successPulse 0.8s ease-out;
+                color: white;
+            }
+        }
+
+        .success-message {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+.dialog-header {
+    background: linear-gradient(135deg, #FF680D 0%, #FF680D 100%);
+
+    padding: 20px 24px;
+
+    margin: -24px -24px 20px -24px;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+        animation: float 20s infinite linear;
+    }
+
+    .dialog-title {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        position: relative;
+        z-index: 1;
+        padding-top: 20px;
+
+        .title-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+
+            mat-icon {
+                font-size: 24px;
+                width: 24px;
+                height: 24px;
+                color: white;
+            }
+
+            .default-icon {
+                animation: subtlePulse 2s infinite;
+            }
+        }
+
+        .title-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+    }
+}
+
+.dialog-content {
+    padding: 0 24px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    .form-group {
+        position: relative;
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+
+            .label-icon {
+                font-size: 18px;
+                width: 18px;
+                height: 18px;
+                color: #FF680D;
+            }
+        }
+
+        .input-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+
+            &:hover {
+                border-color: #d1d5db;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            }
+
+            &:focus-within {
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            }
+
+            &.readonly {
+                background: #f9fafb;
+                border-color: #f3f4f6;
+
+                .custom-input {
+                    background: transparent;
+                    color: #6b7280;
+                }
+
+                .input-icon {
+                    color: #9ca3af;
+                }
+            }
+
+            &.clickable {
+                cursor: pointer;
+
+                &:hover {
+                    border-color: #3b82f6;
+                    box-shadow: 0 4px 12px -2px rgba(59, 130, 246, 0.15);
+                }
+            }
+
+            .custom-input {
+                flex: 1;
+                padding: 16px 20px;
+                border: none;
+                outline: none;
+                font-size: 16px;
+                background: transparent;
+                color: #111827;
+                cursor: inherit;
+
+                &::placeholder {
+                    color: #9ca3af;
+                }
+
+                &.date-input {
+                    cursor: pointer;
+                }
+            }
+
+            .input-icon {
+                margin-right: 16px;
+                font-size: 20px;
+                width: 20px;
+                height: 20px;
+                color: #6b7280;
+                transition: color 0.3s ease;
+
+                &.calendar-icon {
+                    color: #FF680D;
+                }
+            }
+        }
+    }
+
+    .success-message {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 20px;
+        background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+        border-radius: 12px;
+        border: 1px solid #86efac;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+        .success-check {
+            color: #16a34a;
+            font-size: 20px;
+            width: 20px;
+            height: 20px;
+        }
+
+        span {
+            color: #166534;
+            font-size: 14px;
+            line-height: 1.4;
+
+            strong {
+                font-weight: 600;
+            }
+        }
+    }
+}
+
+.dialog-actions {
+    padding: 20px 24px 24px 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid #f3f4f6;
+    margin-top: 8px;
+
+    .cancel-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-weight: 500;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1.5px solid #e5e7eb;
+        color: #6b7280;
+
+        &:hover:not(:disabled) {
+            border-color: #d1d5db;
+            background: #f9fafb;
+            transform: translateY(-1px);
+        }
+
+        mat-icon {
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+        }
+    }
+
+    .confirm-btn {
+        position: relative;
+        overflow: hidden;
+        min-width: 140px;
+        padding: 12px 24px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #FF680D 0%, #d95700 100%);
+
+
+        color: white;
+        font-weight: 600;
+        border: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 12px rgba(255, 104, 13, 0.4);
+
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 104, 13, 0.2), transparent);
+
+            transition: left 0.5s;
+        }
+
+        &:hover:not(:disabled):not(.loading):not(.success) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 104, 13, 0.4);
+
+            &::before {
+                left: 100%;
+            }
+        }
+
+        .button-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .button-spinner {
+            ::ng-deep .mat-mdc-progress-spinner circle {
+                stroke: white;
+            }
+        }
+
+        .button-icon {
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+            transition: all 0.3s ease;
+
+            &.success-icon {
+                animation: zoomIn 0.5s ease-out;
+            }
+        }
+
+        .button-text {
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        &.loading {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+
+        &.success {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+
+            .button-content {
+                animation: successBounce 0.6s ease-out;
+            }
+        }
+    }
+}
+
+// Enhanced Animations
+@keyframes float {
+    0% { transform: translateX(0px) translateY(0px); }
+    33% { transform: translateX(10px) translateY(-10px); }
+    66% { transform: translateX(-10px) translateY(10px); }
+    100% { transform: translateX(0px) translateY(0px); }
+}
+
+@keyframes subtlePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes successPulse {
+    0% { opacity: 0; transform: scale(0.5); }
+    50% { transform: scale(1.2); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes zoomIn {
+    0% { opacity: 0; transform: scale(0); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes successBounce {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(0.95); }
+    75% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+// Date picker customization
+::ng-deep {
+    .mat-datepicker-popup {
+        border-radius: 12px !important;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    .mat-calendar-header {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
+        color: white !important;
+    }
+
+    .mat-calendar-arrow {
+        fill: white !important;
+    }
+
+    .mat-calendar-next-button,
+    .mat-calendar-previous-button {
+        color: white !important;
+    }
+
+    .mat-calendar-body-selected {
+        background-color: #3b82f6 !important;
+        color: white !important;
+    }
+
+    .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+        border-color: #3b82f6 !important;
+    }
+
+    .button-spinner .mat-mdc-progress-spinner {
+        .mdc-circular-progress__determinate-circle,
+        .mdc-circular-progress__indeterminate-circle-graphic {
+            stroke: white !important;
+        }
+    }
+}

@@ -1,0 +1,16 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+google-map {
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+.finish-edit-btn {
+    position: absolute;
+    top: 80px; // Adjust so it doesn't overlap with toolbar
+    right: 16px;
+    z-index: 5;
+}

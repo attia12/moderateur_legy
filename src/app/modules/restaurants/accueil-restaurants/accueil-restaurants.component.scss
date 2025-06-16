@@ -1,0 +1,99 @@
+:host {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(5deg); }
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-2px) rotate(-2deg); }
+    75% { transform: translateX(2px) rotate(2deg); }
+}
+
+@keyframes spin-bounce {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(90deg) scale(1.1); }
+    50% { transform: rotate(180deg) scale(1); }
+    75% { transform: rotate(270deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes building-sway {
+    0%, 100% { transform: rotate(0deg) translateY(0px); }
+    25% { transform: rotate(1deg) translateY(-2px); }
+    75% { transform: rotate(-1deg) translateY(-2px); }
+}
+
+.icon-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.icon-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.icon-shake {
+    animation: shake 2.5s ease-in-out infinite;
+}
+
+.icon-spin-bounce {
+    animation: spin-bounce 4s ease-in-out infinite;
+}
+
+.icon-building-sway {
+    animation: building-sway 4s ease-in-out infinite;
+}
+
+/* Hover animations */
+.card-hover:hover .icon-float {
+    animation: float 0.6s ease-in-out infinite;
+}
+
+.card-hover:hover .icon-pulse-glow {
+    animation: pulse-glow 0.8s ease-in-out infinite;
+}
+
+.card-hover:hover .icon-shake {
+    animation: shake 0.5s ease-in-out infinite;
+}
+
+.card-hover:hover .icon-spin-bounce {
+    animation: spin-bounce 1s ease-in-out infinite;
+}
+
+.card-hover:hover .icon-building-sway {
+    animation: building-sway 1s ease-in-out infinite;
+}
+
+/* Additional sparkle effect */
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fbbf24;
+    border-radius: 50%;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.sparkle:nth-child(1) { top: 10%; left: 20%; animation-delay: 0s; }
+.sparkle:nth-child(2) { top: 80%; right: 20%; animation-delay: 0.5s; }
+.sparkle:nth-child(3) { bottom: 20%; left: 80%; animation-delay: 1s; }
+.sparkle:nth-child(4) { top: 50%; right: 10%; animation-delay: 1.5s; }

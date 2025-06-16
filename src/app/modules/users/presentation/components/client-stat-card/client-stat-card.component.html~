@@ -1,0 +1,63 @@
+<div
+    class="stat-card group cursor-pointer"
+
+>
+
+    <div class="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-xl"
+         [ngClass]="gradientClass()"></div>
+
+
+    <div class="relative z-10 flex items-center justify-between">
+        <div class="flex-1">
+            <!-- Title with animation -->
+            <p class="text-sm font-medium text-gray-600 mb-2 transform group-hover:translate-x-1 transition-transform duration-300">
+                Total des Commandes
+            </p>
+
+            <!-- Main number with counter animation -->
+            <div class="flex items-baseline space-x-2 mb-2">
+                <h2 class="text-3xl font-bold text-gray-900 transform group-hover:scale-105 transition-transform duration-300">
+                    {{ totalOrders() }}
+                </h2>
+
+
+
+            </div>
+
+
+
+
+
+
+        </div>
+
+
+        <div class="relative ml-6">
+            <!-- Pulse background -->
+            <div
+                class="absolute inset-0 rounded-full animate-ping opacity-20"
+                [ngClass]="iconBgClass()"
+            ></div>
+
+            <!-- Main icon container -->
+            <div
+                class="relative icon-container transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300"
+                [ngClass]="iconBgClass()"
+            >
+                <mat-icon class="text-2xl transform group-hover:scale-110 transition-transform duration-300">
+                    {{ icon() }}
+                </mat-icon>
+
+                <!-- Floating particles -->
+                <div class="absolute -top-1 -right-1 w-2 h-2 bg-white rounded-full opacity-0 group-hover:opacity-100 group-hover:animate-ping transition-opacity duration-300"></div>
+                <div class="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-white rounded-full opacity-0 group-hover:opacity-100 group-hover:animate-ping transition-opacity duration-500 delay-100"></div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+    <!-- Shine effect -->
+    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 group-hover:opacity-20 transform -skew-x-12 group-hover:animate-shine transition-opacity duration-700"></div>
+</div>

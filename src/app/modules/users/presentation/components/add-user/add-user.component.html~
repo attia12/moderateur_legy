@@ -1,0 +1,348 @@
+
+<div class="add-user-container" [formGroup]="form">
+    <!-- Close Button -->
+    <button class="close-button" (click)="closeDialog()">
+        <mat-icon>close</mat-icon>
+    </button>
+
+    <!-- Header -->
+    <div class="header">
+        <h2>{{ 'add-user-title' | transloco }}</h2>
+        <p class="subtitle">{{ 'add-user-subtitle' | transloco }}</p>
+    </div>
+
+    <!-- Scrollable Form Container -->
+    <div class="form-container">
+        <form [formGroup]="form" class="form-content">
+            @if (error()) {
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded mb-4">
+                    {{ error() }}
+                </div>
+            }
+
+            <!-- Role Selection -->
+            <div class="form-section">
+                <label class="form-label">{{ 'role' | transloco }}</label>
+                <mat-select class="role-select" formControlName="role" (selectionChange)="onRoleChange($event.value)">
+                    <mat-select-trigger>
+                        <ng-container [ngSwitch]="form.get('role')?.value">
+                            <span class="role-option">
+                                <mat-icon *ngSwitchCase="'financier'">account_balance</mat-icon>
+                                <mat-icon *ngSwitchCase="'livreur'">local_shipping</mat-icon>
+                                <mat-icon *ngSwitchCase="'restaurant-manager'">restaurant</mat-icon>
+                                <span>
+                                    {{
+                                        form.get('role')?.value === 'financier' ? ('financier' | transloco) :
+                                            form.get('role')?.value === 'livreur' ? ('livreur' | transloco) :
+                                                form.get('role')?.value === 'restaurant-manager' ? ('restaurant-manager' | transloco) : ''
+                                    }}
+                                </span>
+                            </span>
+                        </ng-container>
+                    </mat-select-trigger>
+                    <mat-option value="financier">
+                        <div class="role-option">
+                            <mat-icon>account_balance</mat-icon>
+                            <span>{{ 'financier' | transloco }}</span>
+                        </div>
+                    </mat-option>
+                    <mat-option value="livreur">
+                        <div class="role-option">
+                            <mat-icon>local_shipping</mat-icon>
+                            <span>{{ 'livreur' | transloco }}</span>
+                        </div>
+                    </mat-option>
+                    <mat-option value="restaurant-manager">
+                        <div class="role-option">
+                            <mat-icon>restaurant</mat-icon>
+                            <span>{{ 'restaurant-manager' | transloco }}</span>
+                        </div>
+                    </mat-option>
+                </mat-select>
+            </div>
+
+            <!-- Restaurant Manager Notice -->
+            @if (isRestaurantManager()) {
+                <div class="stepper-container">
+                    <!-- Header -->
+                    <div class="header-section">
+                        <button class="close-btn" (click)="closeDialog()">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                        <div class="header-content">
+                            <h2 class="title">{{ 'create-restaurant-manager' | transloco }}</h2>
+                            <p class="subtitle">{{ 'complete-steps-below' | transloco }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Error Display -->
+                    <div *ngIf="error()" class="error-banner">
+                        <mat-icon>error</mat-icon>
+                        <span>{{ error() }}</span>
+                    </div>
+
+                    <!-- Progress Indicator -->
+                    <div class="progress-container">
+                        <div class="progress-steps">
+                            <div class="step" [class.active]="currentStep() >= 0" [class.completed]="currentStep() > 0">
+                                <div class="step-circle">
+                                    <mat-icon *ngIf="currentStep() > 0; else stepNumber1">check</mat-icon>
+                                    <ng-template #stepNumber1>1</ng-template>
+                                </div>
+                                <span class="step-label">{{ 'user-details' | transloco }}</span>
+                            </div>
+
+                            <div class="step-connector" [class.active]="currentStep() > 0"></div>
+
+                            <div class="step" [class.active]="currentStep() >= 1" [class.completed]="currentStep() > 1">
+                                <div class="step-circle">
+                                    <mat-icon *ngIf="currentStep() > 1; else stepNumber2">check</mat-icon>
+                                    <ng-template #stepNumber2>2</ng-template>
+                                </div>
+                                <span class="step-label">{{ 'restaurant-info' | transloco }}</span>
+                            </div>
+
+                            <div class="step-connector" [class.active]="currentStep() > 1"></div>
+
+                            <div class="step" [class.active]="currentStep() >= 2" [class.completed]="currentStep() > 2">
+                                <div class="step-circle">
+                                    <mat-icon *ngIf="currentStep() > 2; else stepNumber3">check</mat-icon>
+                                    <ng-template #stepNumber3>3</ng-template>
+                                </div>
+                                <span class="step-label">{{ 'business-details' | transloco }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Content -->
+                    <div class="form-content">
+                        <!-- Step 1: User Details -->
+                        <div *ngIf="currentStep() === 0" class="step-content animate-in">
+                            <div class="step-header">
+                                <mat-icon class="step-icon">person</mat-icon>
+                                <h3>{{ 'user-information' | transloco }}</h3>
+                                <p>{{ 'enter-personal-details' | transloco }}</p>
+                            </div>
+
+                            <form [formGroup]="userForm" class="form-grid">
+                                <mat-form-field appearance="outline" class="form-field">
+                                    <mat-label>{{ 'username' | transloco }}</mat-label>
+                                    <input matInput formControlName="username" [placeholder]="'username' | transloco">
+                                    <mat-icon matSuffix>account_circle</mat-icon>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline" class="form-field">
+                                    <mat-label>{{ 'firstname' | transloco }}</mat-label>
+                                    <input matInput formControlName="firstname" [placeholder]="'firstname' | transloco">
+                                    <mat-icon matSuffix>person</mat-icon>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline" class="form-field">
+                                    <mat-label>{{ 'lastname' | transloco }}</mat-label>
+                                    <input matInput formControlName="lastname" [placeholder]="'lastname' | transloco">
+                                    <mat-icon matSuffix>person</mat-icon>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline" class="form-field full-width">
+                                    <mat-label>{{ 'email' | transloco }}</mat-label>
+                                    <input matInput type="email" formControlName="email" placeholder="exemple@email.com">
+                                    <mat-icon matSuffix>email</mat-icon>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline" class="form-field">
+                                    <mat-label>{{ 'phone' | transloco }}</mat-label>
+                                    <input matInput type="tel" formControlName="phoneNumber" placeholder="+XXX XXXXXXXXX">
+                                    <mat-icon matSuffix>phone</mat-icon>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline" class="form-field">
+                                    <mat-label>{{ 'rib' | transloco }}</mat-label>
+                                    <input matInput formControlName="rib" [placeholder]="'rib' | transloco">
+                                    <mat-icon matSuffix>account_balance</mat-icon>
+                                </mat-form-field>
+                            </form>
+                        </div>
+
+                        <!-- Step 2: Restaurant Information -->
+                        <div *ngIf="currentStep() === 1" class="step-content animate-in">
+                            <div class="step-header">
+                                <mat-icon class="step-icon">restaurant</mat-icon>
+                                <h3>{{ 'restaurant-information' | transloco }}</h3>
+                                <p>{{ 'enter-restaurant-details' | transloco }}</p>
+                            </div>
+
+                            <form [formGroup]="restaurantForm" class="form-grid">
+                                <mat-form-field appearance="outline" class="form-field full-width">
+                                    <mat-label>{{ 'restaurant-name' | transloco }}</mat-label>
+                                    <input matInput formControlName="restaurantName" [placeholder]="'restaurant-name' | transloco">
+                                    <mat-icon matSuffix>storefront</mat-icon>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline" class="form-field full-width">
+                                    <mat-label>{{ 'address' | transloco }}</mat-label>
+                                    <input matInput formControlName="restaurantAddress" [placeholder]="'restaurant-address' | transloco">
+                                    <mat-icon matSuffix>location_on</mat-icon>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline" class="form-field">
+                                    <mat-label>{{ 'restaurant-phone' | transloco }}</mat-label>
+                                    <input matInput type="tel" formControlName="restaurantPhone" placeholder="+XXX XXXXXXXXX">
+                                    <mat-icon matSuffix>phone</mat-icon>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline" class="form-field">
+                                    <mat-label>{{ 'restaurant-email' | transloco }}</mat-label>
+                                    <input matInput type="email" formControlName="restaurantEmail" placeholder="restaurant@email.com">
+                                    <mat-icon matSuffix>email</mat-icon>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline" class="form-field full-width">
+                                    <mat-label>{{ 'cuisine-type' | transloco }}</mat-label>
+                                    <mat-select formControlName="cuisine" multiple>
+                                        <mat-option value="italian">{{ 'italian' | transloco }}</mat-option>
+                                        <mat-option value="french">{{ 'french' | transloco }}</mat-option>
+                                        <mat-option value="chinese">{{ 'chinese' | transloco }}</mat-option>
+                                        <mat-option value="japanese">{{ 'japanese' | transloco }}</mat-option>
+                                        <mat-option value="indian">{{ 'indian' | transloco }}</mat-option>
+                                        <mat-option value="mediterranean">{{ 'mediterranean' | transloco }}</mat-option>
+                                        <mat-option value="american">{{ 'american' | transloco }}</mat-option>
+                                        <mat-option value="mexican">{{ 'mexican' | transloco }}</mat-option>
+                                    </mat-select>
+                                    <mat-icon matSuffix>restaurant_menu</mat-icon>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline" class="form-field full-width">
+                                    <mat-label>{{ 'description' | transloco }}</mat-label>
+                                    <textarea matInput formControlName="description" rows="3" [placeholder]="'restaurant-description' | transloco"></textarea>
+                                </mat-form-field>
+                            </form>
+                        </div>
+
+                        <!-- Step 3: Business Details -->
+                        <div *ngIf="currentStep() === 2" class="step-content animate-in">
+                            <div class="step-header">
+                                <mat-icon class="step-icon">business</mat-icon>
+                                <h3>{{ 'business-details' | transloco }}</h3>
+                                <p>{{ 'enter-business-information' | transloco }}</p>
+                            </div>
+
+                            <form [formGroup]="businessForm" class="form-grid">
+                                <mat-form-field appearance="outline" class="form-field">
+                                    <mat-label>{{ 'business-license' | transloco }}</mat-label>
+                                    <input matInput formControlName="businessLicense" [placeholder]="'business-license-number' | transloco">
+                                    <mat-icon matSuffix>description</mat-icon>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline" class="form-field">
+                                    <mat-label>{{ 'tax-id' | transloco }}</mat-label>
+                                    <input matInput formControlName="taxId" [placeholder]="'tax-identification' | transloco">
+                                    <mat-icon matSuffix>receipt</mat-icon>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline" class="form-field">
+                                    <mat-label>{{ 'opening-time' | transloco }}</mat-label>
+                                    <input matInput type="time" formControlName="openTime">
+                                    <mat-icon matSuffix>schedule</mat-icon>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline" class="form-field">
+                                    <mat-label>{{ 'closing-time' | transloco }}</mat-label>
+                                    <input matInput type="time" formControlName="closeTime">
+                                    <mat-icon matSuffix>schedule</mat-icon>
+                                </mat-form-field>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="navigation-buttons">
+                        <button
+                            mat-button
+                            class="nav-btn secondary"
+                            (click)="currentStep() === 0 ? closeDialog() : previousStep()"
+                        >
+                            <mat-icon>{{ currentStep() === 0 ? 'close' : 'arrow_back' }}</mat-icon>
+                            {{ currentStep() === 0 ? ('cancel' | transloco) : ('previous' | transloco) }}
+                        </button>
+
+                        <button
+                            mat-raised-button
+                            color="primary"
+                            class="nav-btn primary"
+                            (click)="currentStep() === 2 ? submitForm() : nextStep()"
+                            [disabled]="!isCurrentStepValid()"
+                        >
+                            <span>{{ currentStep() === 2 ? ('create-account' | transloco) : ('next' | transloco) }}</span>
+                            <mat-icon>{{ currentStep() === 2 ? 'check' : 'arrow_forward' }}</mat-icon>
+                        </button>
+                    </div>
+                </div>
+            }
+
+            <!-- Common Fields (Hidden for Restaurant Manager) -->
+            @if (!isRestaurantManager()) {
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label class="form-label">{{ 'username' | transloco }}</label>
+                        <input type="text" formControlName="username" class="form-input" [placeholder]="'username' | transloco"/>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">{{ 'firstname' | transloco }}</label>
+                        <input type="text" formControlName="firstname" class="form-input" [placeholder]="'firstname' | transloco"/>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">{{ 'lastname' | transloco }}</label>
+                        <input type="text" formControlName="lastname" class="form-input" [placeholder]="'lastname' | transloco"/>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">{{ 'email' | transloco }}</label>
+                        <input type="email" formControlName="email" class="form-input" placeholder="exemple@email.com"/>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">{{ 'phone' | transloco }}</label>
+                        <input type="tel" formControlName="phoneNumber" class="form-input" placeholder="+XXX XXXXXXXXX"/>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">{{ 'rib' | transloco }}</label>
+                        <input type="text" formControlName="rib" class="form-input" [placeholder]="'rib' | transloco"/>
+                    </div>
+                </div>
+
+                <!-- Livreur Specific -->
+                @if (isLivreur()) {
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label class="form-label">{{ 'address' | transloco }}</label>
+                            <input type="text" formControlName="address" class="form-input" [placeholder]="'address' | transloco"/>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label">{{ 'matricule' | transloco }}</label>
+                            <input type="text" formControlName="matricule" class="form-input" [placeholder]="'matricule' | transloco"/>
+                        </div>
+                    </div>
+                }
+            }
+        </form>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button mat-button type="button" class="cancel-button" (click)="closeDialog()">
+            <mat-icon style="color: #f0f0f0;">close</mat-icon>
+            {{ 'cancel' | transloco }}
+        </button>
+
+        @if (!isRestaurantManager()) {
+            <button mat-raised-button color="primary" type="submit" (click)="submit()" class="submit-button" [disabled]="form.invalid">
+                <mat-icon>save</mat-icon>
+                {{ 'save' | transloco }}
+            </button>
+        }
+    </div>
+</div>

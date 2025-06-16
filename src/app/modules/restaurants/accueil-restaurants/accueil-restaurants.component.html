@@ -1,0 +1,306 @@
+<div class="w-full bg-gradient-to-br from-slate-50 to-blue-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                        Produits & <span class="bg-blue-600 text-white px-2 py-1 rounded-lg text-xl">Restaurants</span>
+                    </h1>
+                    <p class="text-gray-600 mt-1">Gérez les produits, restaurants et promotions de votre plateforme</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- Statistics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 hover:border-blue-200 group">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium">Produits en attente</p>
+                        <p class="text-3xl font-bold text-gray-900 mt-2">1</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center group-hover:bg-blue-200 transition-colors">
+                        <div class="sparkle"></div>
+                        <div class="sparkle"></div>
+                        <div class="sparkle"></div>
+                        <div class="sparkle"></div>
+                        <svg class="w-6 h-6 text-blue-600 icon-float" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 hover:border-green-200 group">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium">Restaurants en attente</p>
+                        <p class="text-3xl font-bold text-gray-900 mt-2">0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center group-hover:bg-green-200 transition-colors">
+                        <svg class="w-6 h-6 text-green-600 icon-building-sway" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-4m-5 0H9m0 0H5m0 0h2m0 0h4"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 hover:border-purple-200 group">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium">Promotions actives</p>
+                        <p class="text-3xl font-bold text-gray-900 mt-2">2</p>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center group-hover:bg-purple-200 transition-colors">
+                        <svg class="w-6 h-6 text-purple-600 icon-shake" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 hover:border-orange-200 group">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium">Total restaurants</p>
+                        <p class="text-3xl font-bold text-gray-900 mt-2">{{ totalCount() }}</p>
+                    </div>
+                    <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center group-hover:bg-orange-200 transition-colors">
+                        <svg class="w-6 h-6 text-orange-600 icon-spin-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 mb-8">
+<!--            <nav class="flex space-x-8 px-6" aria-label="Tabs">-->
+<!--                @for (tab of tabs(); track $index) {-->
+<!--                    <button-->
+<!--                        (click)="activeTab.set($index)"-->
+<!--                        [class]="activeTab() === $index-->
+<!--                            ? 'border-blue-500 text-blue-600 bg-blue-50'-->
+<!--                            : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50'"-->
+<!--                        class="whitespace-nowrap py-4 px-6 border-b-2 font-medium text-sm rounded-t-lg transition-all duration-200"-->
+<!--                    >-->
+<!--                        {{tab}}-->
+<!--                    </button>-->
+<!--                }-->
+<!--            </nav>-->
+            <nav class="flex space-x-8 px-6" aria-label="Tabs">
+                @for ( tab of tabs();  track $index) {
+                    @if ($index !== 3 || showDetailTab()) { <!-- only show index 3 if active -->
+                        <button
+                            (click)="activeTab.set($index)"
+                            [class]="activeTab() === $index
+                    ? 'border-blue-500 text-blue-600 bg-blue-50'
+                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50'"
+                            class="whitespace-nowrap py-4 px-6 border-b-2 font-medium text-sm rounded-t-lg transition-all duration-200"
+                        >
+                            {{ tab }}
+                            @if ($index === 3) {
+                                <span (click)="closeDetailTab($event)" class="ml-2 cursor-pointer text-gray-400 hover:text-red-500">✖</span>
+                            }
+                        </button>
+                    }
+                }
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        @switch (activeTab()) {
+            @case (0) {
+
+                <app-produits />
+            }
+            @case (1) {
+
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100">
+                    <!-- Header with Search and Filter -->
+                    <div class="p-6 border-b border-gray-100">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                            <h2 class="text-xl font-semibold text-gray-900">
+                                Restaurants à valider
+                                <span class="text-sm font-normal text-gray-500">({{ totalCount() }} résultats)</span>
+                            </h2>
+
+                            <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                                <div class="relative">
+                                    <input
+                                        type="text"
+                                        [ngModel]="searchTerm()"
+                                        (ngModelChange)="searchTerm.set($event); onSearchChange()"
+                                        placeholder="Rechercher un restaurant..."
+                                        class="pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 w-full sm:w-80"
+                                    >
+                                    <svg class="absolute left-3 top-3.5 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                    </svg>
+                                </div>
+
+                                <select
+                                    [ngModel]="statusFilter()"
+                                    (ngModelChange)="statusFilter.set($event); onStatusFilterChange()"
+                                    class="px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 bg-white"
+                                >
+                                    <option value="">Tous les statuts</option>
+                                    <option value="pending">En attente</option>
+                                    <option value="approved">Approuvé</option>
+                                    <option value="rejected">Rejeté</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Restaurant List -->
+                    <div class="p-6">
+                        <div class="space-y-4 min-h-[400px]">
+                            @for ( restaurant of paginatedRestaurants(); track restaurant.id) {
+                                <div class="bg-gray-50 rounded-2xl p-6 hover:bg-gray-100 transition-all duration-300 border border-gray-100 hover:border-gray-200 hover:shadow-sm">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-4">
+                                            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-md relative">
+                                                @if (restaurant.logo && !restaurant.hasError) {
+                                                    <img
+                                                        [src]="'data:image/png;base64,' + restaurant.logo"
+                                                        alt="Logo"
+                                                        class="w-full h-full object-cover rounded-2xl"
+                                                        (load)="onImageLoad(restaurant)"
+                                                        (error)="onImageError(restaurant)"
+                                                    />
+
+                                                    @if (restaurant.isLoading) {
+                                                        <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-20 rounded-2xl">
+                                                            <svg class="animate-spin h-6 w-6 text-white" fill="none" viewBox="0 0 24 24">
+                                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                                <path class="opacity-75" fill="currentColor"
+                                                                      d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                                                            </svg>
+                                                        </div>
+                                                    }
+                                                } @else {
+                                                    <span class="text-white text-xl">{{ restaurant.nom.charAt(0) }}</span>
+                                                }
+                                            </div>
+
+                                            <div class="flex-1">
+                                                <h3 class="text-lg font-semibold text-gray-900 mb-1">{{restaurant.nom}}</h3>
+                                                <p class="text-gray-600 text-sm mb-2">{{restaurant.mainCuisineType}}</p>
+                                                <p class="text-gray-500 text-sm flex items-center">
+                                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                    </svg>
+                                                    {{restaurant.adresse}}
+                                                </p>
+
+                                                <div class="flex items-center mt-2 space-x-4">
+                                                    <div class="flex items-center">
+                                                        <svg class="w-4 h-4 text-yellow-400 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                                        </svg>
+                                                        <span class="text-sm font-medium text-gray-700">{{restaurant.averageRating}}</span>
+                                                    </div>
+                                                    <span class="text-sm text-gray-500">• {{restaurant.products}} produits</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center space-x-3">
+                                    <span
+                                        [class]="getStatusClass(restaurant.restaurantStatus)"
+                                        class="px-3 py-1 rounded-full text-xs font-medium"
+                                    >
+                                        {{getStatusLabel(restaurant.restaurantStatus)}}
+                                    </span>
+
+                                            <div class="flex space-x-2">
+                                                @switch (restaurant.restaurantStatus) {
+                                                    @case ('PENDING') {
+                                                        <button
+                                                            (click)="approveRestaurant(restaurant.id)"
+                                                            class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 hover:shadow-md">
+                                                            Approuver
+                                                        </button>
+
+                                                        <button
+                                                            (click)="rejectRestaurant(restaurant.id)"
+                                                            class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 hover:shadow-md">
+                                                            Rejeter
+                                                        </button>
+                                                    }
+                                                    @case ('APPROVED') {
+                                                        <button
+                                                            (click)="rejectRestaurant(restaurant.id)"
+                                                            class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 hover:shadow-md">
+                                                            Rejeter
+                                                        </button>
+                                                    }
+                                                    @case ('REFUSED') {
+                                                        <button
+                                                            (click)="approveRestaurant(restaurant.id)"
+                                                            class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 hover:shadow-md">
+                                                            Approuver
+                                                        </button>
+                                                    }
+                                                }
+
+                                                <button class="bg-gray-100 hover:bg-gray-200 text-gray-700 p-2 rounded-xl transition-all duration-200" (click)="openDetailTab(restaurant)" >
+                                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Empty State -->
+                        @if (totalCount() === 0) {
+                            <div class="text-center py-12">
+                                <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-4m-5 0H9m0 0H5m0 0h2m0 0h4"/>
+                                </svg>
+                                <h3 class="text-lg font-medium text-gray-900 mb-2">Aucun restaurant trouvé</h3>
+                                <p class="text-gray-500">Essayez de modifier vos critères de recherche</p>
+                            </div>
+                        }
+
+                        <!-- Material Paginator -->
+                        @if (totalCount() > 0) {
+                            <div class="mt-6 border-t border-gray-100 pt-6">
+                                <mat-paginator
+                                    [length]="totalCount()"
+                                    [pageSize]="pageSize()"
+                                    [pageIndex]="pageIndex()"
+                                    [pageSizeOptions]="pageSizeOptions"
+                                    [showFirstLastButtons]="true"
+                                    (page)="onPageChange($event)"
+                                    class="bg-transparent"
+                                >
+                                </mat-paginator>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            @case (2) {
+
+                <app-promotion />
+            }
+            @case (3) {
+                <app-restaurant-detail [restaurant]="selectedRestaurant()" />
+            }
+
+        }
+
+    </div>
+</div>

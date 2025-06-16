@@ -1,0 +1,55 @@
+<div class="flex justify-between items-center px-4 py-4">
+    <div>
+        <h2 class="text-4xl font-bold text-gray-900">Shifts et Régions de Travail</h2>
+        <p class="text-sm text-gray-500">Gérez les zones géographiques et les demandes de shifts des livreurs</p>
+    </div>
+
+    <div class="flex gap-2">
+        <button
+            (click)="activeTab.set('regions')"
+            [ngClass]="{
+        'bg-[#FF680D] text-white': activeTab() === 'regions',
+        'bg-white text-gray-900 border': activeTab() !== 'regions'
+      }"
+            class="px-4 py-2 rounded-md border border-gray-300 flex items-center gap-2"
+        >
+            <mat-icon [style.color]="activeTab() === 'regions' ? '#ffffff' : '#6B7280'">location_on</mat-icon>
+            Régions
+        </button>
+        <button
+            (click)="activeTab.set('shifts')"
+            [ngClass]="{
+        'bg-[#FF680D] text-white': activeTab() === 'shifts',
+        'bg-white text-gray-900 border': activeTab() !== 'shifts'
+      }"
+            class="px-4 py-2 rounded-md border border-gray-300 flex items-center gap-2"
+        >
+            <mat-icon [style.color]="activeTab() === 'shifts' ? '#ffffff' : '#6B7280'">
+                schedule
+            </mat-icon>
+
+             Shifts
+        </button>
+    </div>
+</div>
+@switch (activeTab()) {
+    @case ('regions') {
+        <div class="w-full h-full flex">
+            <!-- Left panel: Region details -->
+            <div class="w-full md:w-2/3 border-r border-gray-200 overflow-y-auto px-4 py-4">
+
+                <app-map />
+            </div>
+
+            <!-- Right panel: Map view -->
+            <div class="w-full md:w-1/3 h-full">
+                <app-region-details />
+            </div>
+        </div>
+    }
+
+    @case ('shifts') {
+        <app-shift-demand />
+    }
+}
+

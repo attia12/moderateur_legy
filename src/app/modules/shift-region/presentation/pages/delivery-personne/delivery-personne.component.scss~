@@ -1,0 +1,6 @@
+ul[cdkDropList] {
+    min-height: 100px; /* or any value */
+    border: 1px dashed transparent; /* visible border helps */
+    /* optionally: */
+    background-color: #fafafa;
+}

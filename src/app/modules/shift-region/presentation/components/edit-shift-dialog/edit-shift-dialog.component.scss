@@ -1,0 +1,170 @@
+.modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center p-4 z-50;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.modal-container {
+    @apply bg-white rounded-2xl shadow-2xl w-full max-w-md transform;
+    animation: slideUp 0.3s ease-out;
+}
+
+.modal-header {
+    @apply flex items-center justify-between p-6 border-b border-gray-100;
+}
+
+.header-content {
+    @apply flex items-center gap-4;
+}
+
+.icon-wrapper {
+    @apply w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center;
+}
+
+.icon {
+    @apply w-6 h-6 text-white;
+}
+
+.modal-title {
+    @apply text-xl font-bold text-gray-900;
+}
+
+.modal-subtitle {
+    @apply text-sm text-gray-500 mt-1;
+}
+
+.close-button {
+    @apply p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-all duration-200;
+}
+
+.close-button svg {
+    @apply w-5 h-5;
+}
+
+.modal-form {
+    @apply p-6 space-y-6;
+}
+
+.form-group {
+    @apply space-y-2;
+}
+
+.form-label {
+    @apply flex items-center gap-2 text-sm font-semibold text-gray-700;
+}
+
+.label-icon {
+    @apply w-4 h-4 text-gray-500;
+}
+
+.input-wrapper {
+    @apply relative;
+}
+
+.form-input {
+    @apply w-full px-4 py-3 pr-12 border border-gray-200 rounded-xl bg-gray-50
+    focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10
+    transition-all duration-200 text-gray-900 ;
+}
+
+.form-input.error {
+    @apply border-red-300 bg-red-50 focus:border-red-500 focus:ring-red-500/10;
+}
+
+.input-icon {
+    @apply absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400;
+}
+
+.input-icon svg {
+    @apply w-5 h-5;
+}
+
+.error-message {
+    @apply flex items-center gap-2 text-sm text-red-600 mt-2;
+}
+
+.error-icon {
+    @apply w-4 h-4 flex-shrink-0;
+}
+
+.form-actions {
+    @apply flex gap-3 pt-4;
+}
+
+.btn {
+    @apply px-6 py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2
+    transition-all duration-200 focus:ring-4 disabled:opacity-50 disabled:cursor-not-allowed
+    min-h-[48px] flex-1;
+}
+
+.btn-secondary {
+    @apply bg-gray-100 text-gray-700 hover:bg-gray-200 focus:ring-gray-500/20
+    border border-gray-200;
+}
+
+.btn-primary {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 text-white
+    hover:from-blue-700 hover:to-purple-700 focus:ring-blue-500/30
+    shadow-lg hover:shadow-xl transform hover:scale-[1.02];
+}
+
+.btn-primary:disabled {
+    @apply transform-none shadow-md hover:shadow-md;
+}
+
+.btn-icon {
+    @apply w-4 h-4;
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    .modal-container {
+        @apply mx-4 w-auto;
+    }
+
+    .form-actions {
+        @apply flex-col;
+    }
+
+    .btn {
+        @apply flex-none;
+    }
+}
+
+/* Enhanced Focus States */
+.form-input:focus {
+    outline: none;
+}
+
+.btn:focus {
+    outline: none;
+}
+
+/* Loading State */
+.btn.loading {
+    @apply cursor-wait;
+}

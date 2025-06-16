@@ -1,0 +1,56 @@
+<!-- dashboard.component.html -->
+<div class="dashboard grid gap-6">
+    <!-- ─────── KPI cards ─────── -->
+    <div class="kpis grid md:grid-cols-4 sm:grid-cols-2 gap-4">
+        @for (kpi of kpis(); track kpi.label) {
+            <div class="card shadow rounded-xl p-4 bg-white flex flex-col gap-1">
+                <span class="text-sm text-slate-500">{{ kpi.label }}</span>
+                <span class="text-2xl font-semibold">{{ kpi.value }}</span>
+<!--                @if (kpi.delta) {-->
+<!--                    <span class="text-xs text-emerald-600">{{ kpi.delta }}</span>-->
+<!--                }-->
+            </div>
+        }
+    </div>
+
+    <!-- ─────── Row of charts ─────── -->
+    <div class="charts grid lg:grid-cols-2 gap-4">
+        <!-- Bar -->
+        <div class="card p-4 bg-white shadow rounded-xl">
+            <h3 class="mb-2 font-medium">Top Restaurants - Commandes</h3>
+            <apx-chart
+                class="w-full"
+                [chart]="barChartOptions()"
+                [series]="topRestaurantsSeries()"
+                [xaxis]="barXAxis()"
+                [plotOptions]="barPlotOptions()"
+                [stroke]="barStroke()"
+                [dataLabels]="barDataLabels()">
+            </apx-chart>
+        </div>
+
+        <!-- Pie -->
+        <div class="card p-4 bg-white shadow rounded-xl">
+            <h3 class="mb-2 font-medium">Répartition Géographique</h3>
+            <apx-chart
+                [chart]="geoChart()"
+                [series]="geoSeries()"
+                [labels]="geoLabels()"
+                [legend]="geoLegend()"
+                [responsive]="geoResponsive()">
+            </apx-chart>
+        </div>
+    </div>
+
+    <!-- Line chart -->
+    <div class="card p-4 bg-white shadow rounded-xl">
+        <h3 class="mb-2 font-medium">Évolution Mensuelle</h3>
+        <apx-chart
+            [chart]="lineChart()"
+            [series]="monthlySeries"
+            [stroke]="lineStroke()"
+            [xaxis]="lineXAxis()"
+            [fill]="lineFill()">
+        </apx-chart>
+    </div>
+</div>

@@ -1,0 +1,215 @@
+// user-stat-card.component.scss
+
+.stat-card {
+    @apply relative overflow-hidden bg-white rounded-xl p-6 border-2 shadow-sm;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(0);
+
+    &:hover {
+        @apply shadow-2xl;
+        transform: translateY(-4px);
+    }
+
+    // Smooth border radius animation
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 12px;
+        background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        opacity: 0;
+        transition: opacity 0.6s ease;
+    }
+
+    &:hover::before {
+        opacity: 1;
+    }
+}
+
+.icon-container {
+    position: relative;
+
+    // Floating animation for icon
+    &:hover {
+        animation: float 2s ease-in-out infinite;
+    }
+
+    // Subtle glow effect
+    &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 100%;
+        height: 100%;
+        background: inherit;
+        border-radius: inherit;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        filter: blur(10px);
+        transition: opacity 0.4s ease;
+    }
+
+    &:hover::after {
+        opacity: 0.3;
+    }
+}
+
+// Custom animations
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) scale(1.1) rotate(6deg);
+    }
+    50% {
+        transform: translateY(-3px) scale(1.15) rotate(8deg);
+    }
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%) skewX(-12deg);
+    }
+    100% {
+        transform: translateX(300%) skewX(-12deg);
+    }
+}
+
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse-soft {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+// Progress bar animation
+.progress-bar {
+    transform-origin: left;
+    animation: slideIn 1.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+// Notification badge pulse
+.notification-badge {
+    animation: badgePulse 2s infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+// Hover state improvements
+.stat-card:hover {
+    .icon-container {
+        // Enhanced shadow on hover
+        box-shadow:
+            0 10px 25px rgba(0, 0, 0, 0.15),
+            0 0 20px rgba(var(--icon-color), 0.3);
+    }
+
+    h2 {
+        // Number animation on hover
+        animation: countUp 0.6s ease-out;
+    }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+    .stat-card {
+        @apply p-4;
+
+        .icon-container {
+            @apply ml-4;
+
+            mat-icon {
+                @apply text-xl;
+            }
+        }
+
+        h2 {
+            @apply text-2xl;
+        }
+    }
+}
+
+
+
+// Accessibility improvements
+.stat-card:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+// Loading state
+.stat-card.loading {
+    .icon-container {
+        animation: pulse-soft 1.5s infinite;
+    }
+
+    h2, p {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+// Additional utility classes
+.animate-shine {
+    animation: shine 1.5s ease-in-out;
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+// Micro-interactions
+.stat-card {
+    .progress-bar {
+        transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    &:hover .progress-bar {
+        filter: brightness(1.1);
+    }
+}

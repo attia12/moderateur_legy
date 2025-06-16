@@ -1,0 +1,113 @@
+<div [class.success-state]="isSuccess" class="dialog-container">
+    <!-- Header with gradient background -->
+    <div class="dialog-header">
+        <h2 mat-dialog-title class="dialog-title">
+            <div class="title-icon">
+                @if (isSuccess) {
+                    <mat-icon class="success-icon">check_circle</mat-icon>
+                } @else {
+                    <mat-icon class="default-icon">schedule</mat-icon>
+                }
+            </div>
+            <span class="title-text">
+                {{ isSuccess ? 'Shifts Créés!' : 'Ajouter un Shift' }}
+            </span>
+        </h2>
+    </div>
+
+    <mat-dialog-content class="dialog-content">
+        <!-- Zone Name Field -->
+        <div class="form-group">
+            <label class="form-label">
+                <mat-icon class="label-icon">location_on</mat-icon>
+                Nom de la zone
+            </label>
+            <div class="input-container readonly">
+                <input
+                    class="custom-input"
+                    [(ngModel)]="zoneName"
+                    readonly
+                    placeholder="Zone sélectionnée" />
+                <mat-icon class="input-icon">lock</mat-icon>
+            </div>
+        </div>
+
+        <!-- Date Field -->
+        <div class="form-group">
+            <label class="form-label">
+                <mat-icon class="label-icon">event</mat-icon>
+                Date du shift
+            </label>
+            <div class="input-container clickable" (click)="picker.open()">
+                <input
+                    class="custom-input date-input"
+                    [matDatepicker]="picker"
+                    [(ngModel)]="selectedDate"
+                    placeholder="Sélectionner une date"
+                    readonly />
+                <mat-icon class="input-icon calendar-icon">calendar_today</mat-icon>
+                <mat-datepicker #picker></mat-datepicker>
+            </div>
+        </div>
+
+        <!-- Success message -->
+        @if (isSuccess) {
+            <div class="success-message">
+                <mat-icon class="success-check">check_circle_outline</mat-icon>
+                <span>Le shift a été créé avec succès pour la zone <strong>{{ zoneName }}</strong></span>
+            </div>
+        }
+    </mat-dialog-content>
+
+    <mat-dialog-actions class="dialog-actions">
+        <button
+            mat-stroked-button
+            mat-dialog-close
+            class="cancel-btn"
+            [disabled]="isLoading">
+            <mat-icon>close</mat-icon>
+            <span>Annuler</span>
+        </button>
+
+        <button
+            mat-flat-button
+            class="confirm-btn"
+            [class.loading]="isLoading"
+            [class.success]="isSuccess"
+            [disabled]="isLoading || isSuccess"
+            (click)="confirm()">
+
+            <div class="button-content">
+                <!-- Loading spinner -->
+                @if (isLoading) {
+                    <mat-spinner
+                        diameter="18"
+                        strokeWidth="3"
+                        class="button-spinner">
+                    </mat-spinner>
+                }
+
+                <!-- Success icon -->
+                @if (isSuccess) {
+                    <mat-icon class="button-icon success-icon">check</mat-icon>
+                }
+
+                <!-- Default icon -->
+                @if (!isLoading && !isSuccess) {
+                    <mat-icon class="button-icon">add_circle</mat-icon>
+                }
+
+                <!-- Button text -->
+                <span class="button-text">
+                    @if (!isLoading && !isSuccess) {
+                        Confirmer
+                    } @else if (isLoading) {
+                        Création...
+                    } @else if (isSuccess) {
+                        Créé!
+                    }
+                </span>
+            </div>
+        </button>
+    </mat-dialog-actions>
+</div>

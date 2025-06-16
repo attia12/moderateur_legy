@@ -1,0 +1,55 @@
+<div class="space-y-6">
+    <div>
+        <h3 class="font-semibold text-gray-700">Assigned Restaurants</h3>
+        @if (assignedRestaurants().length === 0) {
+            <p class="text-gray-400 italic text-sm">No restaurants assigned to this region</p>
+        }
+        <ul class="space-y-3"
+            cdkDropList
+            id="assignedListRestaurant"
+            [cdkDropListData]="assignedRestaurants()"
+            [cdkDropListConnectedTo]="['availableListRestaurant']"
+            (cdkDropListDropped)="drop($event)">
+            @for (restaurant of assignedRestaurants(); track restaurant.id) {
+                <li  cdkDrag class="p-3 bg-gray-50 rounded-lg shadow-sm flex justify-between items-center">
+                    <div>
+                        <div class="font-semibold text-gray-900">{{ restaurant.nom }}</div>
+                        <div class="text-gray-500 text-sm">{{ restaurant.adresse }}</div>
+                    </div>
+                    <button
+                        (click)="unassignRestaurant(restaurant)"
+                        class="px-4 py-1 border border-red-500 text-red-500 rounded-md text-sm hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500"
+                    >
+                        Remove
+                    </button>
+                </li>
+            }
+        </ul>
+    </div>
+
+    <div class="pt-6 border-t border-gray-200 space-y-4">
+        <h3 class="font-semibold text-gray-700">Available Restaurants</h3>
+        <ul class="space-y-3 max-h-72 overflow-auto"
+            cdkDropList
+            id="availableListRestaurant"
+            [cdkDropListData]="availableRestaurants()"
+            [cdkDropListConnectedTo]="['assignedListRestaurant']"
+            (cdkDropListDropped)="drop($event)"
+        >
+            @for (restaurant of availableRestaurants(); track restaurant.id) {
+                <li  cdkDrag class="p-3 bg-white rounded-lg shadow-sm flex justify-between items-center">
+                    <div>
+                        <div class="font-semibold text-gray-900">{{ restaurant.nom }}</div>
+                        <div class="text-gray-500 text-sm">{{ restaurant.adresse }}</div>
+                    </div>
+                    <button
+                        (click)="assign.emit(restaurant)"
+                        class="px-4 py-1 border border-gray-300 rounded-md text-sm hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                        Assign
+                    </button>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
